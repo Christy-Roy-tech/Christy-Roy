@@ -1,447 +1,923 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Christy Roy — Robotics & Automation Engineering student building intelligent systems that bridge hardware and human experience.">
-    <meta property="og:title" content="Christy Roy | Robotics & Automation Engineer">
-    <meta property="og:description" content="Building intelligent robotic systems — from 5-DOF manipulators to AI-powered IoT devices.">
-    <meta property="og:type" content="website">
-    <link rel="canonical" href="https://christy101git.github.io/christyroy/" />
-    <title>Christy Roy | Robotics & Automation Engineer</title>
-    <link rel="icon" href="assets/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <link rel="manifest" href="assets/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Christy Roy — Software Head at IEDC Saintgits, Chief R&D Engineer at Noxus Dynamics LLP, B.Tech Robotics & Automation (Minor in Quantum Technologies). Building Edge AI, ROS 2, CARLA autonomous stacks, and embedded hardware.">
+  <meta property="og:title" content="Christy Roy | Robotics, Edge AI & Systems Engineer">
+  <meta property="og:description" content="From TinyML medical wearables and BLE acoustic meshes to CARLA autonomous stacks and 5-DOF wireless manipulators.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://christy101git.github.io/christyroy/">
+  <title>Christy Roy | Robotics, Edge AI &amp; Systems Engineer</title>
+
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+
+  <!-- Typography: Condensed Editorial Display + Crisp 8/16-Bit Pixel + Technical Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Installed Libraries (vendored from npm packages for GitHub Pages reliability) -->
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/pixelart/pixelart-icons-font.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="fx-pixel-on">
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- KINETIC FULLSCREEN NAV OVERLAY -->
-  <div class="nav-overlay" id="nav-overlay" data-state="closed">
-    <div class="nav-overlay__bg">
-      <div class="nav-overlay__panel p1"></div>
-      <div class="nav-overlay__panel p2"></div>
-      <div class="nav-overlay__panel p3"></div>
+  <!-- NON-BLOCKING 16-BIT BIOS TELEMETRY TOAST -->
+  <div class="boot-toast" id="boot-toast" aria-hidden="true">
+    <div class="boot-toast__hd">
+      <span class="pixel-badge pixel-badge--orange">CR-BIOS v2.026</span>
+      <span class="mono muted">16-BIT ENGINE</span>
     </div>
-    <div class="nav-shapes" aria-hidden="true">
-      <svg class="nav-shape shape-about" viewBox="0 0 500 500">
-        <circle class="s-el" cx="100" cy="150" r="70" fill="rgba(0,212,255,0.07)"/>
-        <circle class="s-el" cx="360" cy="100" r="100" fill="rgba(0,212,255,0.05)"/>
-        <circle class="s-el" cx="240" cy="360" r="120" fill="rgba(57,255,126,0.04)"/>
-      </svg>
-      <svg class="nav-shape shape-projects" viewBox="0 0 500 500">
-        <rect class="s-el" x="40" y="40" width="180" height="180" rx="20" fill="rgba(0,212,255,0.07)" transform="rotate(15 130 130)"/>
-        <rect class="s-el" x="260" y="190" width="200" height="200" rx="30" fill="rgba(57,255,126,0.05)" transform="rotate(-8 360 290)"/>
-      </svg>
-      <svg class="nav-shape shape-skills" viewBox="0 0 500 500">
-        <polygon class="s-el" points="250,40 460,190 380,430 120,430 40,190" fill="rgba(0,212,255,0.06)"/>
-        <circle class="s-el" cx="250" cy="250" r="30" fill="rgba(0,212,255,0.1)"/>
-      </svg>
-      <svg class="nav-shape shape-certs" viewBox="0 0 500 500">
-        <path class="s-el" d="M60 250 Q250 40 440 250 Q250 460 60 250Z" fill="rgba(0,212,255,0.06)"/>
-        <path class="s-el" d="M120 250 Q250 100 380 250 Q250 400 120 250Z" fill="rgba(57,255,126,0.05)"/>
-      </svg>
-      <svg class="nav-shape shape-contact" viewBox="0 0 500 500">
-        <line class="s-el" x1="30" y1="80" x2="420" y2="470" stroke="rgba(0,212,255,0.12)" stroke-width="45"/>
-        <line class="s-el" x1="140" y1="30" x2="510" y2="400" stroke="rgba(57,255,126,0.08)" stroke-width="35"/>
-      </svg>
+    <p class="mono"><span class="ok">[OK]</span> PIXEL_RENDERER + ROS2 + CARLA READY</p>
+    <div class="boot-bar-wrap">
+      <div class="boot-bar-fill" id="boot-bar-fill"></div>
     </div>
-    <nav class="nav-overlay__content">
-      <ul class="nav-overlay__list">
-        <li class="nav-overlay__item" data-shape="about">
-          <a href="#about" class="nav-overlay__link"><span class="nav-num">01</span><span class="nav-text">About</span></a>
-        </li>
-        <li class="nav-overlay__item" data-shape="projects">
-          <a href="#projects" class="nav-overlay__link"><span class="nav-num">02</span><span class="nav-text">Projects</span></a>
-        </li>
-        <li class="nav-overlay__item" data-shape="skills">
-          <a href="#skills" class="nav-overlay__link"><span class="nav-num">03</span><span class="nav-text">Skills</span></a>
-        </li>
-        <li class="nav-overlay__item" data-shape="certs">
-          <a href="#certifications" class="nav-overlay__link"><span class="nav-num">04</span><span class="nav-text">Certifications</span></a>
-        </li>
-        <li class="nav-overlay__item" data-shape="contact">
-          <a href="#contact" class="nav-overlay__link"><span class="nav-num">05</span><span class="nav-text">Contact</span></a>
-        </li>
-      </ul>
-      <div class="nav-overlay__footer">
-        <div class="nav-avail"><span class="status-dot"></span><span>Available for internships & projects</span></div>
-        <div class="nav-socials">
-          <a href="https://github.com/christy-roy-tech" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/christy-roy-tech" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="https://www.instagram.com/christy_o.o_?igsh=M3ZiMXFtaHJvc2k3" target="_blank"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-    </nav>
   </div>
 
-  <!-- HEADER -->
-  <header class="header" id="header">
-    <div class="header-inner">
-      <a href="#" class="header-logo">
-        <span class="logo-cr">CR</span>
-        <span class="logo-sep">/</span>
-        <span class="logo-name">Christy Roy</span>
+  <!-- GLOBAL PIXEL GRID & SCANLINE OVERLAY -->
+  <canvas id="bg-pixel-canvas" class="bg-pixel-canvas" aria-hidden="true"></canvas>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <!-- SCROLL PROGRESS PIXEL BAR -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- TOP FLOATING NAVIGATION -->
+  <header class="top-nav" id="header">
+    <div class="top-nav__inner">
+      <a href="#home" class="brand-chip" aria-label="Christy Roy Home">
+        <span class="brand-chip__px">CR</span>
+        <span class="brand-chip__text">
+          <strong>CHRISTY ROY</strong>
+          <small><span class="status-dot"></span> SYS.ONLINE</small>
+        </span>
       </a>
-      <div class="header-badge">
-        <span class="status-dot"></span>
-        <span>Open to opportunities</span>
-      </div>
-      <div class="header-actions">
-        <a href="assets/christy-roy-resume.pdf" download class="btn-resume">
-          <i class="fa-solid fa-download"></i> Resume
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <a href="#home" class="nav-pill__link is-active" data-nav="home">Home</a>
+        <a href="#work" class="nav-pill__link" data-nav="work">Work</a>
+        <a href="#experience" class="nav-pill__link" data-nav="experience">Track</a>
+        <a href="#about" class="nav-pill__link" data-nav="about">About</a>
+        <a href="#contact" class="nav-pill__link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="top-nav__actions">
+        <a href="assets/christy-roy-resume.pdf" download="Christy_Roy_CV.pdf" class="btn-px btn-px--ghost">
+          <i class="pixelart-icons-font-download-sharp"></i>
+          <span>CV.PDF</span>
         </a>
-        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">
-          <span class="menu-label">Menu</span>
-          <div class="menu-bars"><span></span><span></span></div>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle Menu">
+          <i class="pixelart-icons-font-menu-square-sharp"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span class="mono">Robotics & Automation Engineer</span>
-          </div>
-          <h1 class="hero-name">
-            <span class="name-first">CHRISTY</span>
-            <span class="name-last">ROY</span>
-          </h1>
-          <p class="hero-tagline">
-            I build <strong>intelligent systems</strong> that bridge hardware precision 
-            and intuitive human experience — from 5-DOF manipulators 
-            to AI-powered IoT devices.
-          </p>
-          <div class="hero-ctas">
-            <a href="#projects" class="btn btn-primary">View My Work <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="#contact" class="btn btn-ghost">Let's Talk</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hstat"><span class="hstat-val mono">4+</span><span class="hstat-lbl">Projects</span></div>
-            <div class="hstat-sep"></div>
-            <div class="hstat"><span class="hstat-val mono">B.Tech</span><span class="hstat-lbl">R&A Eng.</span></div>
-            <div class="hstat-sep"></div>
-            <div class="hstat"><span class="hstat-val mono">Kerala</span><span class="hstat-lbl">India</span></div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-photo-wrap">
-            <div class="photo-glow"></div>
-            <img src="assets/ME.jpg" alt="Christy Roy" class="hero-photo">
-            <div class="photo-tag tag-py"><i class="fa-brands fa-python"></i> Python</div>
-            <div class="photo-tag tag-esp">ESP32</div>
-            <div class="photo-tag tag-ros"><i class="fa-solid fa-robot"></i> ROS</div>
-          </div>
-          <div class="hero-terminal">
-            <div class="term-bar">
-              <span class="td r"></span><span class="td y"></span><span class="td g"></span>
-              <span class="term-title mono">christy@engineer: ~</span>
-            </div>
-            <div class="term-body mono">
-              <p><span class="tp">$</span> <span class="tc">whoami</span></p>
-              <p class="to">christy_roy</p>
-              <p><span class="tp">$</span> <span class="tc">cat focus.txt</span></p>
-              <p class="to">Robotics · CV · IoT · Embedded</p>
-              <p><span class="tp">$</span> <span class="tc">echo $STATUS</span></p>
-              <p class="to tg">Open to Internships ✓</p>
-              <p><span class="tp">$</span> <span class="tblink">_</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="ticker">
-        <div class="ticker-track">
-          <span>B.Tech Robotics & Automation</span><span class="td-dot">◆</span>
-          <span>Computer Vision</span><span class="td-dot">◆</span>
-          <span>ESP32 · Arduino · ROS</span><span class="td-dot">◆</span>
-          <span>Available for Internships</span><span class="td-dot">◆</span>
-          <span>Kerala, India</span><span class="td-dot">◆</span>
-          <span>Python · C · JavaScript</span><span class="td-dot">◆</span>
-          <span>IoT Systems Builder</span><span class="td-dot">◆</span>
-          <span>Hackathon Enthusiast</span><span class="td-dot">◆</span>
-          <!-- Duplicate for loop -->
-          <span>B.Tech Robotics & Automation</span><span class="td-dot">◆</span>
-          <span>Computer Vision</span><span class="td-dot">◆</span>
-          <span>ESP32 · Arduino · ROS</span><span class="td-dot">◆</span>
-          <span>Available for Internships</span><span class="td-dot">◆</span>
-          <span>Kerala, India</span><span class="td-dot">◆</span>
-          <span>Python · C · JavaScript</span><span class="td-dot">◆</span>
-          <span>IoT Systems Builder</span><span class="td-dot">◆</span>
-          <span>Hackathon Enthusiast</span><span class="td-dot">◆</span>
-        </div>
-      </div>
-    </section>
+  <!-- MOBILE PIXEL DRAWER -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="pixel-badge pixel-badge--orange">NAV // SECTOR</span>
+      <button type="button" class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close Menu">
+        <i class="pixelart-icons-font-close"></i>
+      </button>
+    </div>
+    <ul class="mobile-drawer__list">
+      <li><a href="#home" class="mobile-drawer__link"><span class="mono">00</span> HOME</a></li>
+      <li><a href="#work" class="mobile-drawer__link"><span class="mono">01</span> WORK THAT SHIPS</a></li>
+      <li><a href="#experience" class="mobile-drawer__link"><span class="mono">02</span> TRACK RECORD</a></li>
+      <li><a href="#about" class="mobile-drawer__link"><span class="mono">03</span> ABOUT &amp; LAB</a></li>
+      <li><a href="#contact" class="mobile-drawer__link"><span class="mono">04</span> CONTACT</a></li>
+    </ul>
+    <div class="mobile-drawer__foot">
+      <a href="assets/christy-roy-resume.pdf" download="Christy_Roy_CV.pdf" class="btn-px btn-px--primary btn-px--full">
+        <i class="pixelart-icons-font-download-sharp"></i> DOWNLOAD FULL CV (PDF)
+      </a>
+    </div>
+  </div>
 
-    <!-- ABOUT -->
-    <section class="sec about" id="about">
-      <div class="container">
-        <div class="sec-hd anim">
-          <span class="sec-num mono">01</span>
-          <h2 class="sec-title">About Me</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-left anim" style="--d:0.1s">
-            <div class="about-photo-wrap">
-              <img src="assets/profile-photo.jpg" alt="Christy Roy" class="about-photo">
-              <div class="about-photo-acc"></div>
-            </div>
-            <div class="about-facts">
-              <div class="fact"><span class="fk mono">Degree</span><span class="fv">B.Tech Robotics & Automation</span></div>
-              <div class="fact"><span class="fk mono">College</span><span class="fv">Saintgits College of Engineering</span></div>
-              <div class="fact"><span class="fk mono">Grad Year</span><span class="fv">2028</span></div>
-              <div class="fact"><span class="fk mono">Location</span><span class="fv">Kerala, India</span></div>
-              <div class="fact"><span class="fk mono">Languages</span><span class="fv">English, Malayalam</span></div>
-            </div>
+  <main id="smooth-wrapper">
+
+    <!-- ══════════════════════════════════════════════
+         HERO — REFERENCE CANVAS + 16-BIT ENGINE
+    ══════════════════════════════════════════════ -->
+    <section class="hero" id="home">
+      <!-- Giant Orange Backdrop Typography (inspired by reference.mp4) -->
+      <div class="hero-backdrop-word" aria-hidden="true">
+        <span>PORTFOLIO</span>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Copy Column -->
+        <div class="hero-copy">
+          <div class="hero-eyebrow reveal-hero">
+            <span class="px-square"></span>
+            <span class="pixel-text">ROBOTICS · EDGE AI · QUANTUM MINOR</span>
           </div>
-          <div class="about-right anim" style="--d:0.2s">
-            <p class="about-para">I'm a Robotics & Automation engineering student who builds systems where <strong>hardware meets intelligence</strong>. My approach combines embedded systems expertise with a product designer's eye — because a robot that people can't intuitively operate is just an expensive paperweight.</p>
-            <p class="about-para">I've shipped a <em>5-DOF wireless manipulator</em> with an ESP-NOW control layer and custom Python GUI, autonomous IoT systems, and I'm currently building a computer vision pipeline for real-time object detection on embedded platforms.</p>
-            <p class="about-para">Beyond the lab: hackathons, strategy gaming, and whatever science fiction novel happens to be about robots this month.</p>
-            <div class="about-counters">
-              <div class="ac"><span class="ac-val">4+</span><span class="ac-lbl">Projects Built</span></div>
-              <div class="ac"><span class="ac-val">8+</span><span class="ac-lbl">Technologies</span></div>
-              <div class="ac"><span class="ac-val">∞</span><span class="ac-lbl">Curiosity</span></div>
-            </div>
-            <a href="assets/christy-roy-resume.pdf" download class="btn btn-primary">
-              <i class="fa-solid fa-download"></i> Download Resume
+
+          <p class="hero-hello reveal-hero">Hello, I'm</p>
+          <h1 class="hero-title reveal-hero">
+            <span class="hero-title__line">CHRISTY</span>
+            <span class="hero-title__line hero-title__line--accent">ROY<span class="px-cursor-block"></span></span>
+          </h1>
+
+          <p class="hero-role reveal-hero">
+            SOFTWARE HEAD @ IEDC SAINTGITS &amp; CHIEF R&amp;D @ NOXUS DYNAMICS
+          </p>
+
+          <p class="hero-desc reveal-hero">
+            Third-year B.Tech Robotics &amp; Automation engineer (Minor in Quantum Technologies)
+            shipping <strong>Edge AI wearables, ROS 2 &amp; CARLA autonomous stacks, and rapid hardware prototypes</strong>
+            from concept and simulation to working deployment.
+          </p>
+
+          <div class="hero-actions reveal-hero">
+            <a href="#contact" class="btn-px btn-px--primary">
+              <span>WORK WITH ME</span>
+              <i class="pixelart-icons-font-arrow-right"></i>
+            </a>
+            <a href="#work" class="btn-px btn-px--dark">
+              <i class="pixelart-icons-font-cpu-sharp"></i>
+              <span>INSPECT 08 BUILDS</span>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- PROJECTS -->
-    <section class="sec projects" id="projects">
-      <div class="container">
-        <div class="sec-hd anim">
-          <span class="sec-num mono">02</span>
-          <h2 class="sec-title">Selected Work</h2>
-          <p class="sec-sub">Problems I've solved with code and circuits.</p>
-        </div>
-        <div class="proj-list">
-
-          <article class="proj-card anim" style="--d:0.05s">
-            <div class="proj-img-wrap">
-              <img src="assets/project-1.png" alt="ESP-NOW 5-DOF Robotic Manipulator" class="proj-img" loading="lazy">
-              <div class="proj-img-ov"></div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-meta"><span class="mono muted">01 / Hardware & Software</span><span class="mono subtle">2024</span></div>
-              <h3 class="proj-title">ESP-NOW 5-DOF<br>Robotic Manipulator</h3>
-              <p class="proj-desc">Industrial robot arms are expensive and cable-bound. I built a 5-axis manipulator controlled wirelessly over ESP-NOW with a custom Python GUI for real-time joint-level control — zero latency, zero cables.</p>
-              <div class="proj-tags"><span>ESP32</span><span>ESP-NOW</span><span>Python</span><span>Servo Control</span><span>Custom GUI</span></div>
-              <a href="https://github.com/Christy-Roy-tech/esp-now-5dof-manipulator" target="_blank" class="proj-link"><span>View on GitHub</span><i class="fab fa-github"></i></a>
-            </div>
-          </article>
-
-          <article class="proj-card proj-flip anim" style="--d:0.1s">
-            <div class="proj-img-wrap">
-              <img src="assets/project-3.png" alt="Automated Plant Watering System" class="proj-img" loading="lazy">
-              <div class="proj-img-ov"></div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-meta"><span class="mono muted">02 / IoT & Automation</span><span class="mono subtle">2024</span></div>
-              <h3 class="proj-title">Automated Plant<br>Watering System</h3>
-              <p class="proj-desc">Manual watering is inconsistent and error-prone. This Arduino-based system reads soil moisture continuously and triggers a relay-controlled pump — maintaining optimal plant hydration autonomously, around the clock.</p>
-              <div class="proj-tags"><span>Arduino</span><span>Soil Sensors</span><span>Relay Control</span><span>IoT</span></div>
-              <a href="https://github.com/christy-roy-tech" target="_blank" class="proj-link"><span>View on GitHub</span><i class="fab fa-github"></i></a>
-            </div>
-          </article>
-
-          <article class="proj-card anim" style="--d:0.15s">
-            <div class="proj-img-wrap">
-              <img src="assets/project-2.png" alt="Computer Vision Object Tracker" class="proj-img" loading="lazy">
-              <div class="proj-img-ov"></div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-meta"><span class="mono muted">03 / Computer Vision</span><span class="mono subtle">2025</span></div>
-              <h3 class="proj-title">Real-Time Object<br>Tracker [CV]</h3>
-              <p class="proj-desc">A real-time object detection and tracking pipeline using OpenCV and Python, capable of identifying and following multiple targets across video frames on a Raspberry Pi — a foundation for autonomous robotic vision.</p>
-              <div class="proj-tags"><span>Python</span><span>OpenCV</span><span>Raspberry Pi</span><span>Computer Vision</span></div>
-              <a href="https://github.com/christy-roy-tech" target="_blank" class="proj-link"><span>View on GitHub</span><i class="fab fa-github"></i></a>
-            </div>
-          </article>
-
-          <article class="proj-card proj-flip proj-wip anim" style="--d:0.2s">
-            <div class="proj-img-wrap">
-              <img src="assets/project-4.png" alt="Upcoming Autonomous Navigation project" class="proj-img" loading="lazy">
-              <div class="proj-img-ov proj-img-ov--wip"></div>
-              <div class="wip-badge"><span class="status-dot"></span> In Progress</div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-meta"><span class="mono muted">04 / Autonomous Systems</span><span class="mono subtle">2025</span></div>
-              <h3 class="proj-title">Autonomous<br>Navigation System</h3>
-              <p class="proj-desc">Currently building an autonomous ground vehicle using ROS2 and ultrasonic/LiDAR sensor fusion for obstacle avoidance and path planning — combining SLAM principles with embedded control loops.</p>
-              <div class="proj-tags"><span>ROS2</span><span>SLAM</span><span>Sensor Fusion</span><span>C++</span><span>LiDAR</span></div>
-              <span class="proj-link proj-link--wip"><span>Coming Soon</span><i class="fa-regular fa-clock"></i></span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section class="sec certifications" id="certifications">
-      <div class="container">
-        <div class="sec-hd anim">
-          <span class="sec-num mono">03</span>
-          <h2 class="sec-title">Certifications</h2>
-          <p class="sec-sub">Verified learning milestones — click to verify.</p>
-        </div>
-        <div class="certs-grid">
-          <!-- Replace href="#" with your actual certificate URL -->
-          <a href="#" target="_blank" class="cert-card anim" style="--d:0.05s">
-            <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
-            <div class="cert-body"><h3 class="cert-title">Python for Robotics</h3><p class="cert-issuer">[Platform Name]</p><span class="cert-date mono">2024</span></div>
-            <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
-          </a>
-          <a href="#" target="_blank" class="cert-card anim" style="--d:0.1s">
-            <div class="cert-icon"><i class="fa-solid fa-robot"></i></div>
-            <div class="cert-body"><h3 class="cert-title">ROS Fundamentals</h3><p class="cert-issuer">[Platform Name]</p><span class="cert-date mono">2024</span></div>
-            <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
-          </a>
-          <a href="#" target="_blank" class="cert-card anim" style="--d:0.15s">
-            <div class="cert-icon"><i class="fa-solid fa-microchip"></i></div>
-            <div class="cert-body"><h3 class="cert-title">IoT with Arduino</h3><p class="cert-issuer">[Platform Name]</p><span class="cert-date mono">2024</span></div>
-            <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
-          </a>
-          <a href="#" target="_blank" class="cert-card anim" style="--d:0.2s">
-            <div class="cert-icon"><i class="fa-solid fa-eye"></i></div>
-            <div class="cert-body"><h3 class="cert-title">Computer Vision Basics</h3><p class="cert-issuer">[Platform Name]</p><span class="cert-date mono">2025</span></div>
-            <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
-          </a>
-          <a href="#" target="_blank" class="cert-card anim" style="--d:0.25s">
-            <div class="cert-icon"><i class="fa-brands fa-git-alt"></i></div>
-            <div class="cert-body"><h3 class="cert-title">Git & Version Control</h3><p class="cert-issuer">[Platform Name]</p><span class="cert-date mono">2023</span></div>
-            <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
-          </a>
-          <a href="#" target="_blank" class="cert-card anim" style="--d:0.3s">
-            <div class="cert-icon"><i class="fa-solid fa-brain"></i></div>
-            <div class="cert-body"><h3 class="cert-title">Intro to Machine Learning</h3><p class="cert-issuer">[Platform Name]</p><span class="cert-date mono">2025</span></div>
-            <i class="fa-solid fa-arrow-up-right-from-square cert-arrow"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="sec skills" id="skills">
-      <div class="container">
-        <div class="sec-hd anim">
-          <span class="sec-num mono">04</span>
-          <h2 class="sec-title">My Skillset</h2>
-        </div>
-        <div class="skills-groups">
-          <div class="sg anim" style="--d:0.05s">
-            <h3 class="sg-label mono"><span class="accent">//</span> Languages</h3>
-            <div class="sg-tags">
-              <span class="stag stag-hi"><i class="fa-brands fa-python"></i> Python</span>
-              <span class="stag">C</span><span class="stag">C++</span>
-              <span class="stag"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
-              <span class="stag"><i class="fa-brands fa-js"></i> JavaScript</span>
-            </div>
-          </div>
-          <div class="sg anim" style="--d:0.1s">
-            <h3 class="sg-label mono"><span class="accent">//</span> Frameworks & Tools</h3>
-            <div class="sg-tags">
-              <span class="stag stag-hi">ROS2</span>
-              <span class="stag">OpenCV</span><span class="stag">MQTT</span>
-              <span class="stag"><i class="fa-brands fa-git-alt"></i> Git</span>
-              <span class="stag"><i class="fa-brands fa-github"></i> GitHub</span>
-            </div>
-          </div>
-          <div class="sg anim" style="--d:0.15s">
-            <h3 class="sg-label mono"><span class="accent">//</span> Hardware & Platforms</h3>
-            <div class="sg-tags">
-              <span class="stag stag-hi">ESP32</span>
-              <span class="stag">Arduino</span><span class="stag">Raspberry Pi</span>
-              <span class="stag">Servo Motors</span><span class="stag">Sensor Integration</span>
-            </div>
-          </div>
-          <div class="sg anim" style="--d:0.2s">
-            <h3 class="sg-label mono"><span class="accent">//</span> Design & CAD</h3>
-            <div class="sg-tags">
-              <span class="stag stag-hi"> SolidWorks</span><span class="stag">BambuLabs</span>
-              <span class="stag">Adobe XD</span><span class="stag"><i class="fa-brands fa-figma"></i>Figma</span>
-              <span class="stag">UI/UX Design</span>
-            </div>
+          <div class="hero-meta reveal-hero mono">
+            <span><span class="status-dot"></span> KERALA, INDIA</span>
+            <span class="meta-sep">•</span>
+            <span>CGPA 8.45–8.55</span>
+            <span class="meta-sep">•</span>
+            <span>OPEN TO R&amp;D &amp; INTERNSHIPS</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section class="sec contact" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-left anim">
-            <span class="sec-num mono">05</span>
-            <h2 class="contact-title">Let's build<br><em>something</em><br>together.</h2>
-            <p class="contact-sub">Open to internships, collaborative projects, research opportunities, and interesting engineering problems.</p>
-            <a href="mailto:christyroy123roy687@gmail.com" class="contact-email">christyroy123roy687@gmail.com</a>
-            <div class="contact-socials">
-              <a href="https://github.com/christy-roy-tech" target="_blank" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://www.linkedin.com/in/christy-roy-tech" target="_blank" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="https://www.instagram.com/christy_o.o_?igsh=M3ZiMXFtaHJvc2k3" target="_blank" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <!-- Center Portrait Selection Frame + Live 16-Bit Dither Canvas -->
+        <div class="hero-stage reveal-hero">
+          <div class="canvas-frame" id="hero-portrait-frame">
+            <!-- Selection Bounding Box Handles (reference.mp4 signature) -->
+            <span class="frame-tag mono">HERO_UNIT.PX // 16-BIT</span>
+            <span class="frame-dim mono">1917 × 1077</span>
+            <i class="handle handle--tl"></i>
+            <i class="handle handle--tr"></i>
+            <i class="handle handle--bl"></i>
+            <i class="handle handle--br"></i>
+
+            <div class="portrait-box">
+              <img src="photo.png" alt="Christy Roy — Robotics and Edge AI Engineer" class="portrait-img" id="hero-portrait-img">
+              <canvas id="portrait-dither-canvas" class="portrait-dither-canvas" aria-hidden="true"></canvas>
             </div>
-          </div>
-          <div class="contact-right anim" style="--d:0.15s">
-            <form action="https://formspree.io/f/xzzaygbd" method="POST" class="contact-form" id="contact-form">
-              <div class="fg"><label for="name" class="fl mono">Your Name</label><input type="text" id="name" name="name" class="fi" placeholder="Arjun Menon" required></div>
-              <div class="fg"><label for="email" class="fl mono">Email Address</label><input type="email" id="email" name="email" class="fi" placeholder="arjun@company.com" required></div>
-              <div class="fg">
-                <label for="subject" class="fl mono">What's This About?</label>
-                <select id="subject" name="subject" class="fi fi-select">
-                  <option value="">Select a topic</option>
-                  <option value="internship">Internship Opportunity</option>
-                  <option value="project">Project Collaboration</option>
-                  <option value="research">Research Opportunity</option>
-                  <option value="other">Something Else</option>
-                </select>
-              </div>
-              <div class="fg"><label for="message" class="fl mono">Your Message</label><textarea id="message" name="message" class="fi" rows="5" placeholder="Tell me about the opportunity..." required></textarea></div>
-              <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
-                <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+
+            <!-- Live 16-Bit Sprite Strip Docked Inside Frame -->
+            <div class="portrait-hud">
+              <canvas id="hero-sprite-canvas" width="240" height="36" class="hero-sprite-canvas" aria-label="Animated 16-bit rover and drone telemetry"></canvas>
+              <button type="button" class="dither-toggle mono" id="dither-toggle" title="Toggle 16-bit Bayer Dither Shader">
+                <i class="pixelart-icons-font-sliders"></i>
+                <span>DITHER</span>
               </button>
-              <p class="form-success" id="form-success">
-                <i class="fa-solid fa-circle-check"></i> Sent! I'll reply within 24 hours.
-              </p>
-            </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Telemetry Counters (reference.mp4 right column) -->
+        <aside class="hero-metrics reveal-hero" aria-label="Key Engineering Metrics">
+          <div class="metric-node">
+            <span class="metric-val" data-count="8">08</span>
+            <span class="metric-lbl">SHIPPED<br>SYSTEMS</span>
+          </div>
+          <div class="metric-node">
+            <span class="metric-val" data-count="3">03</span>
+            <span class="metric-lbl">RESEARCH<br>INTERNSHIPS</span>
+          </div>
+          <div class="metric-node">
+            <span class="metric-val metric-val--orange" data-count="2">02</span>
+            <span class="metric-lbl">NATIONAL<br>HACKATHON WINS</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         01 // SELECTED WORK — WORK THAT SHIPS.
+    ══════════════════════════════════════════════ -->
+    <section class="sec sec-work" id="work">
+      <div class="container">
+        <div class="work-header">
+          <div class="work-header__left anim-up">
+            <span class="sec-kicker pixel-text">// 01 — SELECTED WORK</span>
+            <h2 class="display-heading">
+              WORK THAT<br>
+              <span class="text-orange">SHIPS.</span>
+            </h2>
+          </div>
+
+          <div class="work-header__right anim-up">
+            <p class="lead-copy">
+              Hardware prototypes, TinyML edge inference, autonomous simulation stacks,
+              and real-time vision pipelines — built end-to-end across labs and hackathons.
+            </p>
+            <div class="stat-trio">
+              <div class="stat-box">
+                <span class="stat-box__num">08<span class="text-orange">+</span></span>
+                <span class="stat-box__lbl">SYSTEMS BUILT</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">02</span>
+                <span class="stat-box__lbl">NATIONAL AWARDS</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">8.55</span>
+                <span class="stat-box__lbl">B.TECH CGPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar anim-up" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn is-active" data-filter="all">ALL SYSTEMS [08]</button>
+          <button type="button" class="filter-btn" data-filter="edge-ai">EDGE AI &amp; CV [03]</button>
+          <button type="button" class="filter-btn" data-filter="robotics">ROBOTICS &amp; IOT [03]</button>
+          <button type="button" class="filter-btn" data-filter="autonomous-web">AUTONOMOUS &amp; WEB [02]</button>
+        </div>
+
+        <!-- 2-Column Project Grid -->
+        <div class="projects-grid" id="projects-grid">
+
+          <!-- 01: TWINKLE -->
+          <article class="proj-card anim-up" data-category="edge-ai">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">01</span>
+                <span class="pixel-badge pixel-badge--mint">2ND PRIZE · MAKERSPARK</span>
+              </div>
+              <span class="proj-year mono">DEC 2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="twinkle" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">1D-CNN // ARDUINO UNO Q</span>
+            </div>
+            <h3 class="proj-title">TWINKLE</h3>
+            <p class="proj-sub">Edge Respiratory &amp; Asthma Risk Monitor</p>
+            <ul class="proj-bullets">
+              <li>Fused MPU-6050, MAX30102 pulse-ox, and flex sensor telemetry on Arduino UNO Q.</li>
+              <li>Deployed quantized 1D CNN model for real-time edge respiratory risk inference.</li>
+              <li>Awarded 2nd Prize at MakerSpark Hackathon, Technopark (IIITM-K).</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Arduino UNO Q</span><span>1D CNN</span><span>TinyML</span><span>MPU-6050</span><span>MAX30102</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW REPO</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">EDGE AI / BIOMEDICAL</span>
+            </div>
+          </article>
+
+          <!-- 02: SONOGUARD -->
+          <article class="proj-card anim-up" data-category="robotics">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">02</span>
+                <span class="pixel-badge pixel-badge--amber">TOP 15 · DIGIKEY</span>
+              </div>
+              <span class="proj-year mono">OCT 2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="sonoguard" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">BLE MESH // MAX32655FTHR</span>
+            </div>
+            <h3 class="proj-title">SONOGUARD</h3>
+            <p class="proj-sub">Smart Acoustic Mesh for Industrial Safety</p>
+            <ul class="proj-bullets">
+              <li>Designed an industrial helmet acoustic hazard detector on MAX32655FTHR Eval Kit.</li>
+              <li>Implemented low-latency BLE mesh propagation to relay alerts across worker helmets.</li>
+              <li>Top 15 Winner in DigiKey &amp; Circuit Digest "Learn, Build &amp; Win" Contest.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>MAX32655FTHR</span><span>BLE Mesh</span><span>Embedded C</span><span>Acoustic DSP</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW REPO</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">EMBEDDED / MESH IOT</span>
+            </div>
+          </article>
+
+          <!-- 03: SAE BAJA AUTONOMOUS STACK -->
+          <article class="proj-card anim-up" data-category="autonomous-web">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">03</span>
+                <span class="pixel-badge pixel-badge--orange">TEAM EQUINOX RACING</span>
+              </div>
+              <span class="proj-year mono">2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="baja" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">CARLA 0.9.16 // JETSON ORIN NANO</span>
+            </div>
+            <h3 class="proj-title">AUTONOMOUS CAN STACK</h3>
+            <p class="proj-sub">Perception &amp; Telemetry for SAE Baja</p>
+            <ul class="proj-bullets">
+              <li>Built CARLA (0.9.16) &amp; IPG CarMaker environments with OpenDRIVE track scripts.</li>
+              <li>Engineered Lane Keeping Assist (LKA) and Autonomous Emergency Braking (AEB) loops.</li>
+              <li>Integrated ESP32-to-NVIDIA Jetson Orin Nano CAN telemetry bridge.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>CARLA 0.9.16</span><span>IPG CarMaker</span><span>Jetson Orin</span><span>ESP32</span><span>OpenDRIVE</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW STACK</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">AUTONOMOUS VEHICLES</span>
+            </div>
+          </article>
+
+          <!-- 04: CLARA AI -->
+          <article class="proj-card anim-up" data-category="edge-ai">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">04</span>
+                <span class="pixel-badge pixel-badge--cyan">3D VOICE AGENT</span>
+              </div>
+              <span class="proj-year mono">2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="clara" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">THREE.JS // RASPBERRY PI 4</span>
+            </div>
+            <h3 class="proj-title">CLARA AI</h3>
+            <p class="proj-sub">Personal Voice Assistant &amp; 3D Rigged Avatar</p>
+            <ul class="proj-bullets">
+              <li>Built a desktop &amp; browser-hosted voice AI assistant served from a Raspberry Pi 4 (8GB).</li>
+              <li>Rigged an interactive 3D Three.js character synced with real-time speech synthesis.</li>
+              <li>Automated daily workflows across Gmail, WhatsApp, Notion, and Chrome.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>Raspberry Pi 4</span><span>Three.js</span><span>Python</span><span>Voice AI</span><span>Automation</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW REPO</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">AI AGENT / WEBGL</span>
+            </div>
+          </article>
+
+          <!-- 05: 5-DOF WIRELESS ROBOTIC MANIPULATOR -->
+          <article class="proj-card anim-up" data-category="robotics">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">05</span>
+                <span class="pixel-badge pixel-badge--orange">SRISTHI 2026</span>
+              </div>
+              <span class="proj-year mono">2026</span>
+            </div>
+            <div class="proj-canvas-wrap proj-canvas-wrap--photo">
+              <img src="assets/project-1.png" alt="Christy Roy and team with 5-DOF wireless robotic manipulator arm and Python GUI" class="proj-real-photo" loading="lazy">
+              <span class="proj-canvas-label mono">ESP-NOW // 5-DOF + 1-DOF GRIPPER</span>
+            </div>
+            <h3 class="proj-title">5-DOF MANIPULATOR</h3>
+            <p class="proj-sub">Wireless ESP-NOW Robotic Arm &amp; Python GUI</p>
+            <ul class="proj-bullets">
+              <li>Designed and fabricated a 5-DOF robotic manipulator with a 1-DOF mechanical gripper.</li>
+              <li>Implemented ultra-low-latency wireless joint control over ESP-NOW peer protocol.</li>
+              <li>Built a custom Python GUI for live kinematics sliders and preset sequences.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>ESP32</span><span>ESP-NOW</span><span>Python GUI</span><span>SolidWorks</span><span>Kinematics</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/Christy-Roy-tech/esp-now-5dof-manipulator" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW CODE</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">ROBOTICS / MECHATRONICS</span>
+            </div>
+          </article>
+
+          <!-- 06: SMART VACCINE COLD-STORAGE MONITOR -->
+          <article class="proj-card anim-up" data-category="robotics">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">06</span>
+                <span class="pixel-badge pixel-badge--cyan">MQTT TELEMETRY</span>
+              </div>
+              <span class="proj-year mono">SEPT 2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="vaccine" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">MICROPYTHON // HIVEMQ MQTT</span>
+            </div>
+            <h3 class="proj-title">COLD-CHAIN MONITOR</h3>
+            <p class="proj-sub">Smart Vaccine Cold-Storage IoT Twin</p>
+            <ul class="proj-bullets">
+              <li>Simulated an IoT remote vaccine cooler using MicroPython on ESP32 (Wokwi).</li>
+              <li>Streamed live temperature and breach alerts via HiveMQ Cloud MQTT broker.</li>
+              <li>Built a real-time Python thermal heatmap visualizer for cold-chain auditing.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>MicroPython</span><span>ESP32</span><span>HiveMQ MQTT</span><span>Wokwi</span><span>Python</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW REPO</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">IOT / DIGITAL TWIN</span>
+            </div>
+          </article>
+
+          <!-- 07: EDGE CROP DISEASE DETECTION -->
+          <article class="proj-card anim-up" data-category="edge-ai">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">07</span>
+                <span class="pixel-badge pixel-badge--mint">YOLOV11-SEG</span>
+              </div>
+              <span class="proj-year mono">2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="crop" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">YOLOV11-SEG + MOBILENETV2</span>
+            </div>
+            <h3 class="proj-title">CROP VISION EDGE</h3>
+            <p class="proj-sub">Multi-Crop Disease Segmentation Pipeline</p>
+            <ul class="proj-bullets">
+              <li>Built a two-stage YOLOv11-seg leaf segmentation pipeline to isolate diseased tissue.</li>
+              <li>Paired with a quantized MobileNetV2 classifier for low-power multi-crop diagnostics.</li>
+              <li>Optimized inference latency for edge deployment in offline agricultural fields.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>YOLOv11-seg</span><span>MobileNetV2</span><span>Quantization</span><span>Computer Vision</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW REPO</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">COMPUTER VISION / EDGE</span>
+            </div>
+          </article>
+
+          <!-- 08: CHATHURANGAM VOICE CHESS -->
+          <article class="proj-card anim-up" data-category="autonomous-web">
+            <div class="proj-card__top">
+              <div class="proj-card__id">
+                <span class="proj-num">08</span>
+                <span class="pixel-badge pixel-badge--amber">BILINGUAL VOICE</span>
+              </div>
+              <span class="proj-year mono">2026</span>
+            </div>
+            <div class="proj-canvas-wrap">
+              <canvas class="proj-pixel-canvas" data-scene="chess" width="320" height="140"></canvas>
+              <span class="proj-canvas-label mono">CHESS.JS // MALAYALAM &amp; EN</span>
+            </div>
+            <h3 class="proj-title">ചതുരംഗം // CHESS</h3>
+            <p class="proj-sub">Voice-Controlled Malayalam &amp; English Web Chess</p>
+            <ul class="proj-bullets">
+              <li>Engineered a bilingual voice-command parser for Malayalam &amp; English chess moves.</li>
+              <li>Integrated legal move validation and engine state with chess.js &amp; Web Speech API.</li>
+              <li>Rendered a custom 3D Blender cinematic intro sequence for the web launch.</li>
+            </ul>
+            <div class="proj-tags">
+              <span>JavaScript</span><span>chess.js</span><span>Speech API</span><span>Blender 3D</span>
+            </div>
+            <div class="proj-foot">
+              <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="proj-link">
+                <span>VIEW REPO</span><i class="pixelart-icons-font-github"></i>
+              </a>
+              <span class="proj-cat mono">WEB / VOICE UI</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         TECH STACK MARQUEE
+    ══════════════════════════════════════════════ -->
+    <div class="marquee-band" aria-label="Technical Stack">
+      <div class="marquee-label mono container">STACK I SHIP WITH</div>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <span>ROS 2 (Humble · Jazzy)</span><i class="px-dot"></i>
+          <span>NVIDIA Jetson Orin Nano</span><i class="px-dot"></i>
+          <span>CARLA 0.9.16</span><i class="px-dot"></i>
+          <span>IPG CarMaker</span><i class="px-dot"></i>
+          <span>YOLOv12m &amp; YOLOv11-seg</span><i class="px-dot"></i>
+          <span>BoT-SORT</span><i class="px-dot"></i>
+          <span>Arduino UNO Q</span><i class="px-dot"></i>
+          <span>MAX32655FTHR</span><i class="px-dot"></i>
+          <span>ESP32 / ESP-NOW</span><i class="px-dot"></i>
+          <span>Raspberry Pi 4</span><i class="px-dot"></i>
+          <span>Python &amp; C++</span><i class="px-dot"></i>
+          <span>Three.js</span><i class="px-dot"></i>
+          <span>Verilog &amp; Vivado</span><i class="px-dot"></i>
+          <span>ABB RobotStudio (RAPID)</span><i class="px-dot"></i>
+          <span>SolidWorks &amp; Blender</span><i class="px-dot"></i>
+          <span>TinyML / 1D CNN</span><i class="px-dot"></i>
+          <!-- Loop duplicate -->
+          <span>ROS 2 (Humble · Jazzy)</span><i class="px-dot"></i>
+          <span>NVIDIA Jetson Orin Nano</span><i class="px-dot"></i>
+          <span>CARLA 0.9.16</span><i class="px-dot"></i>
+          <span>IPG CarMaker</span><i class="px-dot"></i>
+          <span>YOLOv12m &amp; YOLOv11-seg</span><i class="px-dot"></i>
+          <span>BoT-SORT</span><i class="px-dot"></i>
+          <span>Arduino UNO Q</span><i class="px-dot"></i>
+          <span>MAX32655FTHR</span><i class="px-dot"></i>
+          <span>ESP32 / ESP-NOW</span><i class="px-dot"></i>
+          <span>Raspberry Pi 4</span><i class="px-dot"></i>
+          <span>Python &amp; C++</span><i class="px-dot"></i>
+          <span>Three.js</span><i class="px-dot"></i>
+          <span>Verilog &amp; Vivado</span><i class="px-dot"></i>
+          <span>ABB RobotStudio (RAPID)</span><i class="px-dot"></i>
+          <span>SolidWorks &amp; Blender</span><i class="px-dot"></i>
+          <span>TinyML / 1D CNN</span><i class="px-dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         02 // TRACK RECORD — BUILT FAST. SHIPPED REAL.
+    ══════════════════════════════════════════════ -->
+    <section class="sec sec-track" id="experience">
+      <div class="container">
+        <div class="track-layout">
+          <!-- Left Sticky Summary -->
+          <div class="track-left anim-up">
+            <span class="sec-kicker pixel-text">// 02 — TRACK RECORD</span>
+            <h2 class="display-heading">
+              BUILT FAST.<br>
+              <span class="text-orange">SHIPPED REAL.</span>
+            </h2>
+            <div class="giant-metric">
+              <span class="giant-metric__num">07<span class="text-orange">+</span></span>
+              <span class="giant-metric__lbl mono">LEADERSHIP ROLES, RESEARCH INTERNSHIPS &amp; TECHNICAL DEPLOYMENTS IN 2026</span>
+            </div>
+            <p class="lead-copy">
+              From deploying <a href="https://saintgitsiedc.org" target="_blank" rel="noopener" class="inline-link">saintgitsiedc.org</a>
+              and directing R&amp;D at Noxus Dynamics LLP to UAV traffic-conflict vision research at CET Trivandrum and IIIT Kottayam.
+            </p>
+          </div>
+
+          <!-- Right Structured Ledger -->
+          <div class="track-right">
+            <div class="ledger-group anim-up">
+              <div class="ledger-group__hd mono">
+                <i class="pixelart-icons-font-zap"></i>
+                <span>LEADERSHIP &amp; CAMPUS INVOLVEMENT</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Software Head &amp; Exec Tech Lead</h3>
+                  <p class="ledger-org">IEDC Saintgits · <span class="mono">saintgitsiedc.org</span></p>
+                  <p class="ledger-note">Purchased, built, and deployed the official IEDC student portal on Vercel. Lead web infrastructure &amp; technical execution.</p>
+                </div>
+                <span class="ledger-year mono">2026</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Chief R&amp;D Engineer</h3>
+                  <p class="ledger-org">Noxus Dynamics LLP</p>
+                  <p class="ledger-note">Direct research, hardware-software integration, and rapid prototyping for robotics and autonomous systems.</p>
+                </div>
+                <span class="ledger-year mono">2026</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Campus Ambassador</h3>
+                  <p class="ledger-org">g-IGNITE Hackathon Program</p>
+                  <p class="ledger-note">Represented the hackathon on campus, coordinating student participation and technical outreach.</p>
+                </div>
+                <span class="ledger-year mono">OCT 2026</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Media Team Member</h3>
+                  <p class="ledger-org">IEEE RAS Student Branch, Saintgits</p>
+                </div>
+                <span class="ledger-year mono">2026</span>
+              </div>
+            </div>
+
+            <div class="ledger-group anim-up">
+              <div class="ledger-group__hd mono">
+                <i class="pixelart-icons-font-cpu-sharp"></i>
+                <span>EXPERIENCE &amp; RESEARCH INTERNSHIPS</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Research Intern</h3>
+                  <p class="ledger-org">College of Engineering Trivandrum (CET) · <span class="mono">ID: CET1170</span></p>
+                  <p class="ledger-note">Developed a drone-video traffic conflict &amp; Anticipated Collision Time (ACT) pipeline using YOLOv12m and BoT-SORT for UAV Surrogate Safety Measures research.</p>
+                </div>
+                <span class="ledger-year mono">MAY–JUN 2026</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Research Intern</h3>
+                  <p class="ledger-org">Gyaan Innovation Lab, IIIT Kottayam</p>
+                  <p class="ledger-note">Focused on applied automation and computer vision systems.</p>
+                </div>
+                <span class="ledger-year mono">2026</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__main">
+                  <h3>Robotics Intern</h3>
+                  <p class="ledger-org">Sinro Robotics, Kochi</p>
+                  <p class="ledger-note">Worked on sensor interfacing and embedded robotics testing.</p>
+                </div>
+                <span class="ledger-year mono">2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honors & Recognitions Strip -->
+        <div class="honors-block anim-up">
+          <div class="ledger-group__hd mono">
+            <i class="pixelart-icons-font-trophy-sharp"></i>
+            <span>HONORS &amp; RECOGNITIONS</span>
+          </div>
+          <div class="honors-grid">
+            <div class="honor-card">
+              <span class="honor-badge mono">2ND PRIZE</span>
+              <h4>MakerSpark Hackathon</h4>
+              <p>Technopark (IIITM-K), Thiruvananthapuram · Dec 2026</p>
+            </div>
+            <div class="honor-card">
+              <span class="honor-badge mono">TOP 15 WINNER</span>
+              <h4>DigiKey &amp; Circuit Digest</h4>
+              <p>"Learn, Build &amp; Win" Contest · Oct 2026</p>
+            </div>
+            <div class="honor-card">
+              <span class="honor-badge mono">SHORTLISTED</span>
+              <h4>HQ SWC (Indian Army)</h4>
+              <p>Automated Vehicle Trafficability Prediction &amp; Mapping Interview · Nov 2026</p>
+            </div>
+            <div class="honor-card">
+              <span class="honor-badge mono">FINALIST</span>
+              <h4>Google Gemini Student Ambassador</h4>
+              <p>Video Assessment Round · May 2026</p>
+            </div>
+            <div class="honor-card">
+              <span class="honor-badge mono">COMPETITOR</span>
+              <h4>SAE Baja India</h4>
+              <p>Sri Sairam Engineering College, Chennai · Jul–Aug 2026</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ══════════════════════════════════════════════
+         03 // ABOUT & LAB — NOT JUST CODE. SYSTEMS THAT MOVE.
+    ══════════════════════════════════════════════ -->
+    <section class="sec sec-about" id="about">
+      <div class="container">
+        <div class="about-top anim-up">
+          <span class="sec-kicker pixel-text">// 03 — ABOUT &amp; STACK</span>
+          <h2 class="display-heading">
+            NOT JUST CODE.<br>
+            <span class="text-orange">SYSTEMS THAT MOVE.</span>
+          </h2>
+        </div>
+
+        <div class="about-columns">
+          <!-- Left Column: Bio + Education & Skills Table -->
+          <div class="about-col-left anim-up">
+            <div class="about-bio-card">
+              <div class="about-avatar-row">
+                <img src="assets/profile-photo.jpg" alt="Christy Roy" class="about-avatar">
+                <div>
+                  <h3 class="about-name">Christy Roy</h3>
+                  <p class="mono about-loc">Pathanamthitta &amp; Kottayam, Kerala</p>
+                  <span class="pixel-badge pixel-badge--mint">B.TECH 2024–2028 · CGPA 8.45–8.55</span>
+                </div>
+              </div>
+              <p class="about-copy">
+                I'm a third-year B.Tech Robotics &amp; Automation undergraduate with a Minor in Quantum Technologies
+                at Saintgits College of Engineering (Autonomous). My work lives where bare-metal sensors,
+                embedded edge AI, and full-stack software converge.
+              </p>
+              <p class="about-copy">
+                Whether building UAV surrogate safety computer-vision pipelines at CET, mentoring builders at
+                IEDC Saintgits, or shipping BLE helmet meshes at Noxus Dynamics, I optimize for hardware that
+                works outside the slide deck.
+              </p>
+            </div>
+
+            <div class="spec-table">
+              <div class="spec-row">
+                <span class="spec-k mono">EDUCATION</span>
+                <div class="spec-v">
+                  <strong>Saintgits College of Engineering (Autonomous)</strong>
+                  <span>B.Tech Robotics &amp; Automation (2024–2028) · Minor in Quantum Technologies &amp; Quantum Mechanics</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k mono">HARDWARE</span>
+                <div class="spec-v">NVIDIA Jetson Orin Nano Super, Raspberry Pi 4 (8GB), Arduino UNO Q / UNO, MAX32655FTHR, ESP32 / ESP32-CAM / ESP8266, 8051</div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k mono">ROBOTICS &amp; SIM</span>
+                <div class="spec-v">ROS 2 (Humble, Jazzy), Gazebo, RViz, CARLA (0.9.16), IPG CarMaker, ABB RobotStudio (RAPID), PTV VISSIM, SolidWorks, Blender, Bambu Studio / OrcaSlicer</div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k mono">AI &amp; VISION</span>
+                <div class="spec-v">YOLOv11-seg, YOLOv12m, BoT-SORT, MobileNetV2, 1D CNN, TinyML / Edge AI</div>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k mono">SOFTWARE</span>
+                <div class="spec-v">Python, C++, JavaScript, HTML/CSS, MicroPython, Verilog, Three.js, Git, PlatformIO, Xilinx Vivado, Keil uVision5, MATLAB, Vercel, Firebase, MQTT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 16-Bit Pixel Lab + Principles + Orange Manifesto -->
+          <div class="about-col-right anim-up">
+            <!-- Interactive 16-Bit Pixel Simulation Sandbox -->
+            <div class="pixel-lab-widget">
+              <div class="pixel-lab-widget__hd">
+                <span class="mono"><i class="pixelart-icons-font-gamepad-sharp"></i> 16-BIT SANDBOX // CLICK TO COMMAND</span>
+                <div class="lab-modes">
+                  <button type="button" class="lab-mode-btn is-active" data-mode="rover">ROVER</button>
+                  <button type="button" class="lab-mode-btn" data-mode="drone">UAV</button>
+                  <button type="button" class="lab-mode-btn" data-mode="quantum">QUBIT</button>
+                </div>
+              </div>
+              <canvas id="pixel-lab-canvas" width="460" height="170" class="pixel-lab-canvas"></canvas>
+              <div class="pixel-lab-widget__ft mono">
+                <span id="lab-telemetry">MODE: AUTONOMOUS ROVER · LIDAR SWEEP ACTIVE</span>
+                <span class="text-orange">INTERACTIVE CANVAS</span>
+              </div>
+            </div>
+
+            <div class="principles-list">
+              <div class="principle-item">
+                <span class="principle-num mono">01</span>
+                <div>
+                  <h4>Simulate before soldering</h4>
+                  <p>Validate dynamics in CARLA, Gazebo, or Wokwi so hardware prototypes fail fast and deploy clean.</p>
+                </div>
+              </div>
+              <div class="principle-item">
+                <span class="principle-num mono">02</span>
+                <div>
+                  <h4>Inference at the edge</h4>
+                  <p>Quantize models to run in milliseconds on Jetson Orin Nano, Raspberry Pi, or Arduino UNO Q.</p>
+                </div>
+              </div>
+              <div class="principle-item">
+                <span class="principle-num mono">03</span>
+                <div>
+                  <h4>Human-first interfaces</h4>
+                  <p>Pair raw embedded protocols (CAN, ESP-NOW, BLE Mesh) with crisp GUIs and voice interfaces.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature Vivid Orange Quote Card (reference.mp4) -->
+            <blockquote class="manifesto-card">
+              <p>"SIMULATE IN SILICON, VERIFY IN HARDWARE, SHIP TO THE REAL WORLD."</p>
+              <footer class="mono">— CHRISTY ROY // CR.</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         04 // CONTACT — LET'S WORK TOGETHER.
+    ══════════════════════════════════════════════ -->
+    <section class="sec sec-contact" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-left anim-up">
+            <span class="sec-kicker pixel-text">// 04 — CONTACT</span>
+            <h2 class="display-heading">
+              LET'S WORK<br>
+              <span class="text-orange">TOGETHER.</span>
+            </h2>
+            <p class="lead-copy">
+              Open to Robotics, Edge AI &amp; Embedded R&amp;D internships, collaborative builds,
+              and high-impact engineering teams.
+            </p>
+
+            <div class="contact-links-list">
+              <div class="contact-link-row">
+                <span class="mono muted">EMAIL</span>
+                <div class="contact-email-wrap">
+                  <a href="mailto:christyroy123roy687@gmail.com" class="contact-val">christyroy123roy687@gmail.com</a>
+                  <button type="button" class="copy-btn mono" id="copy-email-btn" title="Copy email">COPY</button>
+                </div>
+              </div>
+              <div class="contact-link-row">
+                <span class="mono muted">GITHUB</span>
+                <a href="https://github.com/christy-roy-tech" target="_blank" rel="noopener" class="contact-val">github.com/christy-roy-tech ↗</a>
+              </div>
+              <div class="contact-link-row">
+                <span class="mono muted">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/christy-roy-tech" target="_blank" rel="noopener" class="contact-val">linkedin.com/in/christy-roy-tech ↗</a>
+              </div>
+              <div class="contact-link-row">
+                <span class="mono muted">INSTAGRAM</span>
+                <a href="https://www.instagram.com/christy_o.o_?igsh=M3ZiMXFtaHJvc2k3" target="_blank" rel="noopener" class="contact-val">@christy_o.o_ ↗</a>
+              </div>
+              <div class="contact-link-row">
+                <span class="mono muted">RESUME</span>
+                <a href="assets/christy-roy-resume.pdf" download="Christy_Roy_CV.pdf" class="contact-val text-orange">Download CV (PDF) ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right anim-up">
+            <div class="form-card">
+              <div class="form-card__head">
+                <span class="pixel-badge pixel-badge--orange">TX // DIRECT MESSAGE</span>
+                <h3 class="form-card__title">SHIP IT FOR REAL.</h3>
+              </div>
+
+              <form action="https://formspree.io/f/xzzaygbd" method="POST" class="contact-form" id="contact-form">
+                <div class="field">
+                  <label for="name" class="mono">YOUR NAME</label>
+                  <input type="text" id="name" name="name" placeholder="Arjun Menon" required>
+                </div>
+                <div class="field">
+                  <label for="email" class="mono">EMAIL ADDRESS</label>
+                  <input type="email" id="email" name="email" placeholder="arjun@roboticslab.org" required>
+                </div>
+                <div class="field">
+                  <label for="subject" class="mono">TRANSMISSION TOPIC</label>
+                  <select id="subject" name="subject">
+                    <option value="internship">Internship / R&amp;D Opportunity</option>
+                    <option value="project">Hardware / AI Collaboration</option>
+                    <option value="iedc">IEDC / Noxus Dynamics Inquiry</option>
+                    <option value="other">Something Else</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="message" class="mono">PAYLOAD MESSAGE</label>
+                  <textarea id="message" name="message" rows="4" placeholder="Tell me about the system, role, or timeline..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-px btn-px--primary btn-px--full" id="submit-btn">
+                  <span>SEND TRANSMISSION</span>
+                  <i class="pixelart-icons-font-mail-right-sharp"></i>
+                </button>
+
+                <p class="form-feedback mono" id="form-feedback" role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <p class="footer-copy mono">© 2026 Christy Roy</p>
-      <p class="footer-made mono">Built with <span class="accent">♥</span> & circuits</p>
-      <nav class="footer-nav">
-        <a href="#home">Home</a><a href="#about">About</a>
-        <a href="#projects">Work</a><a href="#certifications">Certs</a><a href="#contact">Contact</a>
-      </nav>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">© 2026 CHRISTY ROY — ROBOTICS &amp; EDGE AI</p>
+      <p class="mono">BUILT WITH 16-BIT PIXEL ENGINE + GSAP + LENIS</p>
     </div>
   </footer>
 
+  <!-- FLOATING CANVAS HUD DOCK (directly inspired by reference.mp4 bottom bar) -->
+  <div class="hud-dock" id="hud-dock" role="toolbar" aria-label="Interactive Canvas Controls">
+    <span class="hud-dock__res mono" id="hud-res">1440×900</span>
+    <span class="hud-sep"></span>
+    <button type="button" class="hud-btn is-on" id="toggle-pixel" title="Toggle 16-Bit Pixel &amp; Scanline FX">
+      <span class="hud-dot"></span>
+      <span>16-BIT FX</span>
+    </button>
+    <button type="button" class="hud-btn" id="toggle-sfx" title="Toggle 8-Bit Web Audio Chiptune SFX">
+      <i class="pixelart-icons-font-volume-x" id="sfx-icon"></i>
+      <span id="sfx-label">SFX: OFF</span>
+    </button>
+    <a href="#contact" class="hud-cta">
+      <span>HIRE</span>
+      <i class="pixelart-icons-font-arrow-right"></i>
+    </a>
+  </div>
+
+  <!-- Installed Vendor Libraries + Modular App Scripts -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/TextPlugin.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="pixel-engine.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

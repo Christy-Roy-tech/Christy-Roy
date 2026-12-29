@@ -1,296 +1,277 @@
-/*==========================================================
-  CHRISTY ROY PORTFOLIO — script.js
-  
-  KEY NAV FIX: We never use display:none on the overlay.
-  GSAP cannot animate elements that are display:none.
-  Instead we toggle .is-open class which switches
-  visibility/pointer-events, and GSAP animates the panels.
-==========================================================*/
+/* ==========================================================================
+   CHRISTY ROY PORTFOLIO — MAIN ORCHESTRATION (GSAP + Lenis + HUD Controls)
+   ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGSAP = typeof window.gsap !== 'undefined';
+  const hasScrollTrigger = typeof window.ScrollTrigger !== 'undefined';
 
-  /* ────────────────────────────────────────────────
-     CUSTOM CURSOR (desktop / pointer devices only)
-  ──────────────────────────────────────────────── */
-  const cursor   = document.getElementById('cursor');
-  const follower = document.getElementById('cursor-follower');
+  if (hasGSAP && hasScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
 
-  // Only run cursor logic on devices that support hover
-  const isPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (isPointer && cursor && follower) {
-    let mx = -100, my = -100;
-    let fx = -100, fy = -100;
-    let rafId;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX;
-      my = e.clientY;
-      cursor.style.left = mx + 'px';
-      cursor.style.top  = my + 'px';
+  /* ── 1. SMOOTH SCROLL (LENIS) ── */
+  let lenis = null;
+  if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true
     });
+    if (hasGSAP && hasScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
 
-    const tickFollower = () => {
-      fx += (mx - fx) * 0.12;
-      fy += (my - fy) * 0.12;
-      follower.style.left = fx + 'px';
-      follower.style.top  = fy + 'px';
-      rafId = requestAnimationFrame(tickFollower);
-    };
-    rafId = requestAnimationFrame(tickFollower);
+  // Smooth anchor scrolling across Lenis & native
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      closeMobileDrawer();
+      if (lenis) lenis.scrollTo(target, { offset: -64 });
+      else target.scrollIntoView({ behavior: 'smooth' });
+      if (window.PixelSFX) window.PixelSFX.blip();
+    });
+  });
 
-    // Hover expand
-    const hoverEls = document.querySelectorAll(
-      'a, button, .stag, .cert-card, .proj-img-wrap, input, textarea, select, label'
-    );
-    hoverEls.forEach(el => {
-      el.addEventListener('mouseenter', () => follower.classList.add('hov'));
-      el.addEventListener('mouseleave', () => follower.classList.remove('hov'));
+  /* ── 2. NON-BLOCKING 16-BIT BIOS TOAST & HERO ASSEMBLY ── */
+  const bootToast = document.getElementById('boot-toast');
+  const bootBar = document.getElementById('boot-bar-fill');
+
+  if (hasGSAP && !reducedMotion) {
+    gsap.from('.reveal-hero', {
+      y: 20,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.055,
+      ease: 'steps(8)',
+      clearProps: 'transform,opacity'
+    });
+    gsap.from('.hero-backdrop-word span', {
+      scale: 1.05,
+      opacity: 0,
+      duration: 0.65,
+      ease: 'power2.out'
     });
   }
 
+  if (bootToast && bootBar) {
+    if (reducedMotion || !hasGSAP) {
+      bootToast.style.display = 'none';
+    } else {
+      gsap.timeline()
+        .to(bootBar, { width: '100%', duration: 1.1, ease: 'steps(10)' })
+        .to(bootToast, {
+          opacity: 0,
+          y: -10,
+          duration: 0.3,
+          delay: 0.6,
+          ease: 'steps(4)',
+          onComplete: () => { bootToast.style.display = 'none'; }
+        });
+    }
+  }
 
-  /* ────────────────────────────────────────────────
-     SCROLL PROGRESS BAR
-  ──────────────────────────────────────────────── */
+  /* ── 3. SCROLL REVEALS & PROGRESS BAR ── */
   const progressBar = document.getElementById('scroll-progress');
-  const updateProgress = () => {
+  const header = document.getElementById('header');
+
+  const onScroll = () => {
+    const scrollY = window.scrollY;
+    if (header) header.classList.toggle('is-scrolled', scrollY > 40);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (max > 0 && progressBar) {
-      progressBar.style.width = (window.scrollY / max * 100) + '%';
+      progressBar.style.width = `${(scrollY / max) * 100}%`;
     }
   };
-  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-
-  /* ────────────────────────────────────────────────
-     STICKY HEADER
-  ──────────────────────────────────────────────── */
-  const header = document.getElementById('header');
-  const handleHeaderScroll = () => {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 60);
-  };
-  window.addEventListener('scroll', handleHeaderScroll, { passive: true });
-  handleHeaderScroll(); // run once on load
-
-
-  /* ────────────────────────────────────────────────
-     KINETIC FULLSCREEN NAV OVERLAY
-     
-     The overlay is always in DOM (visibility:hidden).
-     .is-open makes it visibility:visible + pointer-events:all.
-     GSAP animates the three panels + links + footer.
-  ──────────────────────────────────────────────── */
-  const overlay    = document.getElementById('nav-overlay');
-  const menuBtn    = document.getElementById('menu-toggle');
-  const panels     = overlay ? overlay.querySelectorAll('.nav-overlay__panel') : [];
-  const navLinks   = overlay ? overlay.querySelectorAll('.nav-overlay__link') : [];
-  const navFooter  = overlay ? overlay.querySelector('.nav-overlay__footer') : null;
-  const navItems   = overlay ? overlay.querySelectorAll('.nav-overlay__item') : [];
-
-  let menuOpen  = false;
-  let menuAnim  = null; // current timeline so we can kill it cleanly
-
-  // Set the initial state that GSAP will animate FROM
-  const initNavState = () => {
-    if (!overlay) return;
-    gsap.set(panels,    { xPercent: 106 });
-    gsap.set(navLinks,  { yPercent: 120, opacity: 0, rotate: 6 });
-    gsap.set(navFooter, { y: 30, opacity: 0 });
-  };
-  initNavState();
-
-  const openMenu = () => {
-    if (menuOpen) return;
-    menuOpen = true;
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
-    if (menuBtn) menuBtn.classList.add('active');
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-
-    if (menuAnim) menuAnim.kill();
-    menuAnim = gsap.timeline();
-    menuAnim
-      .to(panels, {
-        xPercent: 0,
-        stagger: 0.065,
-        duration: 0.52,
-        ease: 'power3.out'
-      })
-      .to(navLinks, {
-        yPercent: 0,
-        opacity: 1,
-        rotate: 0,
-        stagger: 0.07,
-        duration: 0.6,
-        ease: 'power3.out'
-      }, '-=0.3')
-      .to(navFooter, {
-        y: 0,
-        opacity: 1,
-        duration: 0.45,
-        ease: 'power2.out'
-      }, '-=0.35');
+  const animEls = Array.from(document.querySelectorAll('.anim-up'));
+  const revealVisibleInView = () => {
+    const vh = window.innerHeight || 900;
+    for (const el of animEls) {
+      if (el.classList.contains('is-visible')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 100) {
+        el.classList.add('is-visible');
+      }
+    }
   };
 
-  const closeMenu = () => {
-    if (!menuOpen) return;
-    menuOpen = false;
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    if (menuBtn) menuBtn.classList.remove('active');
-    document.body.style.overflow = '';
+  if (reducedMotion) {
+    animEls.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const revealIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.02, rootMargin: '120px 0px' });
 
-    // Reset all active shapes
-    overlay.querySelectorAll('.nav-shape').forEach(s => s.classList.remove('active'));
+    animEls.forEach(el => revealIO.observe(el));
+    if (lenis) lenis.on('scroll', revealVisibleInView);
+    window.addEventListener('scroll', revealVisibleInView, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleInView, 60));
+    revealVisibleInView();
+  }
 
-    if (menuAnim) menuAnim.kill();
-    menuAnim = gsap.timeline({
-      onComplete: () => {
-        overlay.classList.remove('is-open');
-        // Reset for next open
-        initNavState();
+  /* ── 4. ACTIVE NAV PILL HIGHLIGHTING ── */
+  const navLinks = document.querySelectorAll('.nav-pill__link');
+  const sections = document.querySelectorAll('section[id]');
+
+  const secObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(l => {
+          l.classList.toggle('is-active', l.dataset.nav === id);
+        });
       }
     });
-    menuAnim
-      .to(navLinks, {
-        yPercent: 30, opacity: 0, rotate: 4,
-        stagger: { each: 0.03, from: 'end' },
-        duration: 0.25, ease: 'power2.in'
-      })
-      .to(navFooter, { opacity: 0, y: 15, duration: 0.2, ease: 'power2.in' }, '<')
-      .to(panels, {
-        xPercent: 106,
-        stagger: { each: 0.05, from: 'end' },
-        duration: 0.45,
-        ease: 'power3.in'
-      }, '-=0.15');
-  };
+  }, { rootMargin: '-35% 0px -55% 0px' });
 
-  if (menuBtn) menuBtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+  sections.forEach(s => secObserver.observe(s));
 
-  // Close on nav link click (smooth scroll to section)
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      closeMenu();
+  /* ── 5. MOBILE DRAWER ── */
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+
+  function openMobileDrawer() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.add('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeMobileDrawer() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.remove('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileDrawer);
+  if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeMobileDrawer);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMobileDrawer();
+  });
+
+  /* ── 6. PROJECT DOMAIN FILTERING ── */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projCards = document.querySelectorAll('.proj-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      projCards.forEach(card => {
+        const match = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('is-hidden', !match);
+      });
+
+      if (hasScrollTrigger) ScrollTrigger.refresh();
+      if (window.PixelSFX) window.PixelSFX.confirm();
     });
   });
 
-  // Close on Escape
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menuOpen) closeMenu();
-  });
+  /* ── 7. FLOATING BOTTOM HUD DOCK CONTROLS ── */
+  const hudRes = document.getElementById('hud-res');
+  const updateRes = () => {
+    if (hudRes) hudRes.textContent = `${window.innerWidth}×${window.innerHeight}`;
+  };
+  updateRes();
+  window.addEventListener('resize', updateRes, { passive: true });
 
-  // Shape hover effects (desktop only — uses mouseenter)
-  if (isPointer) {
-    navItems.forEach(item => {
-      const key   = item.getAttribute('data-shape');
-      const shape = overlay ? overlay.querySelector(`.shape-${key}`) : null;
-      if (!shape) return;
-      const els = shape.querySelectorAll('.s-el');
-
-      item.addEventListener('mouseenter', () => {
-        overlay.querySelectorAll('.nav-shape').forEach(s => s.classList.remove('active'));
-        shape.classList.add('active');
-        gsap.fromTo(els,
-          { scale: 0.5, opacity: 0 },
-          { scale: 1, opacity: 1, stagger: 0.04, duration: 0.4, ease: 'back.out(1.4)', overwrite: 'auto' }
-        );
-      });
-
-      item.addEventListener('mouseleave', () => {
-        gsap.to(els, {
-          scale: 0.7, opacity: 0, duration: 0.22,
-          ease: 'power2.in', overwrite: 'auto',
-          onComplete: () => shape.classList.remove('active')
-        });
-      });
+  const togglePixelBtn = document.getElementById('toggle-pixel');
+  if (togglePixelBtn) {
+    togglePixelBtn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('fx-pixel-on');
+      togglePixelBtn.classList.toggle('is-on', on);
+      if (window.PixelSFX) window.PixelSFX.blip();
     });
   }
 
-
-  /* ────────────────────────────────────────────────
-     HERO ENTRANCE ANIMATIONS (one-time on load)
-  ──────────────────────────────────────────────── */
-  const heroTL = gsap.timeline({ delay: 0.1 });
-  heroTL
-    .from('.hero-eyebrow',    { opacity: 0, y: 18,  duration: 0.75, ease: 'power3.out' })
-    .from('.name-first',      { opacity: 0, y: 60,  duration: 0.9,  ease: 'power3.out' }, '-=0.4')
-    .from('.name-last',       { opacity: 0, y: 60,  duration: 0.9,  ease: 'power3.out' }, '-=0.75')
-    .from('.hero-tagline',    { opacity: 0, y: 26,  duration: 0.7,  ease: 'power3.out' }, '-=0.55')
-    .from('.hero-ctas',       { opacity: 0, y: 20,  duration: 0.65, ease: 'power3.out' }, '-=0.5')
-    .from('.hero-stats',      { opacity: 0, y: 16,  duration: 0.6,  ease: 'power3.out' }, '-=0.45')
-    .from('.hero-photo-wrap', { opacity: 0, x: 45,  duration: 0.95, ease: 'power3.out' }, '-=0.9')
-    .from('.hero-terminal',   { opacity: 0, y: 30,  duration: 0.7,  ease: 'power3.out' }, '-=0.65');
-
-
-  /* ────────────────────────────────────────────────
-     SCROLL REVEAL (Intersection Observer)
-  ──────────────────────────────────────────────── */
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
+  const toggleSfxBtn = document.getElementById('toggle-sfx');
+  const sfxIcon = document.getElementById('sfx-icon');
+  const sfxLabel = document.getElementById('sfx-label');
+  if (toggleSfxBtn && window.PixelSFX) {
+    toggleSfxBtn.addEventListener('click', () => {
+      const next = !window.PixelSFX.enabled;
+      window.PixelSFX.enabled = next;
+      toggleSfxBtn.classList.toggle('is-on', next);
+      if (sfxLabel) sfxLabel.textContent = next ? 'SFX: ON' : 'SFX: OFF';
+      if (sfxIcon) {
+        sfxIcon.className = next ? 'pixelart-icons-font-volume-2' : 'pixelart-icons-font-volume-x';
       }
+      if (next) window.PixelSFX.confirm();
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
+  }
+
+  // Subtle SFX on interactive buttons/links when SFX is toggled on
+  document.querySelectorAll('.btn-px, .proj-link, .hud-cta').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (window.PixelSFX) window.PixelSFX.blip();
+    });
   });
 
-  document.querySelectorAll('.anim').forEach(el => revealObserver.observe(el));
-
-
-  /* ────────────────────────────────────────────────
-     ACTIVE NAV LINK on scroll (header-less, overlay nav)
-  ──────────────────────────────────────────────── */
-  const sections = document.querySelectorAll('section[id]');
-  const scrollActive = () => {
-    const scrollY = window.scrollY + window.innerHeight * 0.35;
-    sections.forEach(sec => {
-      const id   = sec.getAttribute('id');
-      const top  = sec.offsetTop;
-      const bot  = top + sec.offsetHeight;
-      const link = overlay ? overlay.querySelector(`.nav-overlay__link[href="#${id}"]`) : null;
-      if (link) link.classList.toggle('nav-link--active', scrollY >= top && scrollY < bot);
+  /* ── 8. COPY EMAIL BUTTON ── */
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('christyroy123roy687@gmail.com');
+        copyBtn.textContent = 'COPIED!';
+        if (window.PixelSFX) window.PixelSFX.confirm();
+        setTimeout(() => { copyBtn.textContent = 'COPY'; }, 2000);
+      } catch {
+        copyBtn.textContent = 'MAILTO';
+      }
     });
-  };
-  window.addEventListener('scroll', scrollActive, { passive: true });
+  }
 
-
-  /* ────────────────────────────────────────────────
-     CONTACT FORM — async Formspree submission
-  ──────────────────────────────────────────────── */
-  const form      = document.getElementById('contact-form');
-  const successEl = document.getElementById('form-success');
+  /* ── 9. CONTACT FORM ASYNC SUBMISSION ── */
+  const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
+  const feedback = document.getElementById('form-feedback');
 
-  if (form && submitBtn && successEl) {
+  if (form && submitBtn && feedback) {
     form.addEventListener('submit', async e => {
       e.preventDefault();
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>Sending…</span> <i class="fa-solid fa-circle-notch fa-spin"></i>';
+      submitBtn.querySelector('span').textContent = 'TRANSMITTING...';
+      feedback.classList.remove('is-error');
+      feedback.textContent = '';
 
       try {
         const res = await fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: { Accept: 'application/json' }
         });
-
-        if (res.ok) {
-          form.reset();
-          successEl.classList.add('show');
-          submitBtn.innerHTML = '<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>';
-          setTimeout(() => successEl.classList.remove('show'), 7000);
-        } else {
-          throw new Error('Send failed');
-        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        feedback.textContent = '[ACK] TRANSMISSION RECEIVED — I WILL REPLY SHORTLY.';
+        if (window.PixelSFX) window.PixelSFX.success();
       } catch {
-        submitBtn.innerHTML = '<span>Failed — Try Again</span>';
+        feedback.classList.add('is-error');
+        feedback.textContent = '[ERR] TRANSMISSION FAILED — EMAIL CHRISTYROY123ROY687@GMAIL.COM';
       } finally {
         submitBtn.disabled = false;
+        submitBtn.querySelector('span').textContent = 'SEND TRANSMISSION';
       }
     });
   }
-
 });
